@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Senior Python Backend Engineer",
+    "description": "Join our platform team to design and build scalable backend services in Python. You'll work with FastAPI, PostgreSQL, Redis, and Celery, deploy on AWS via Docker and Kubernetes, and own APIs end-to-end. 5+ years of Python experience required."
+  },
+  {
+    "title": "Senior Frontend Developer (React)",
+    "description": "We're hiring a frontend engineer to build polished, accessible UIs in React and TypeScript. You'll collaborate closely with designers in Figma, write component-level tests, and ship features to a large consumer web app. No backend work involved."
+  },
+  {
+    "title": "Full-Stack Engineer",
+    "description": "Looking for a generalist comfortable across the stack: Node.js or Python on the backend, React on the frontend. Some Python experience is a plus but not required. You'll occasionally touch APIs, but most work is on the web client."
+  }
+]

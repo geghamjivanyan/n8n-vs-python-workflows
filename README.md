@@ -12,13 +12,15 @@ Side-by-side examples that solve the same problem two ways: as a hand-written Fa
 
 ```
 .
+├── basic_example/        # Webhook → Telegram (1:1 mapping, no AI)
+├── advanced_example/     # AI job classifier pipeline (LLM + decision logic)
 ├── telegram_alert.py     # FastAPI implementation
 ├── alert_workflow.json   # n8n workflow export
 ├── comparison.md         # Pros/cons breakdown
 └── README.md
 ```
 
-## Example: Webhook → Telegram
+## Basic Example: Webhook → Telegram
 
 Both implementations expose `POST /alert` with a JSON body `{ "message": "..." }` and forward a formatted alert to a Telegram chat.
 
@@ -40,6 +42,20 @@ curl -X POST http://localhost:8000/alert \
 3. Activate the workflow and POST to the webhook URL n8n provides.
 
 Both return on success; both surface upstream errors. Same contract, different engines.
+
+## Advanced Example — AI Job Classifier Pipeline
+
+A more realistic comparison built around an LLM. Both implementations accept a job post `{ "title": "...", "description": "..." }` and run it through the same three steps:
+
+1. **AI classification** — an LLM scores the post for Python-backend relevance and returns `{ score (0–1), reason }`.
+2. **Decision threshold** — `score >= 0.7` flips a boolean: relevant or not. The cutoff lives in one place and is trivially tunable.
+3. **Action** — relevant jobs are persisted; the rest are logged and skipped.
+
+**Python** — `advanced_example/python_equivalents/` splits the pipeline into `ai.py` (LLM call + mock fallback), `decision.py` (threshold), and `main.py` (orchestration + file write to `saved_jobs.json`).
+
+**n8n** — `advanced_example/workflows/job_classifier.json` wires the same flow as a webhook → AI node → Set → IF → Set graph.
+
+Why it matters: the basic example shows that simple integrations map cleanly between the two tools. The advanced example shows where they diverge — once you add LLM prompts, branching logic, and persistence, code becomes easier to test, version, and reuse, while the workflow stays easier to visualize and hand off. See [`advanced_example/README.md`](./advanced_example/README.md) and [`advanced_example/notes/explanation.md`](./advanced_example/notes/explanation.md) for the full breakdown.
 
 ## Key Takeaway
 
