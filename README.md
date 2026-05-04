@@ -13,9 +13,13 @@ Side-by-side examples that solve the same problem two ways: as a hand-written Fa
 ```
 .
 ├── basic_example/        # Webhook → Telegram (1:1 mapping, no AI)
+│   ├── python_equivalents/telegram_alert.py
+│   ├── workflows/telegram_alert.json
+│   └── notes/
 ├── advanced_example/     # AI job classifier pipeline (LLM + decision logic)
-├── telegram_alert.py     # FastAPI implementation
-├── alert_workflow.json   # n8n workflow export
+│   ├── python_equivalents/   # ai.py, decision.py, main.py, saved_jobs.json
+│   ├── workflows/job_classifier.json
+│   └── notes/
 ├── comparison.md         # Pros/cons breakdown
 └── README.md
 ```
@@ -24,7 +28,7 @@ Side-by-side examples that solve the same problem two ways: as a hand-written Fa
 
 Both implementations expose `POST /alert` with a JSON body `{ "message": "..." }` and forward a formatted alert to a Telegram chat.
 
-**FastAPI** — `telegram_alert.py`
+**FastAPI** — `basic_example/python_equivalents/telegram_alert.py`
 
 ```bash
 export TELEGRAM_BOT_TOKEN=...
@@ -35,7 +39,7 @@ curl -X POST http://localhost:8000/alert \
   -d '{"message":"deploy finished"}'
 ```
 
-**n8n** — `alert_workflow.json`
+**n8n** — `basic_example/workflows/telegram_alert.json`
 
 1. Import the JSON into your n8n instance.
 2. Attach Telegram credentials and set the chat ID.
@@ -62,3 +66,14 @@ Why it matters: the basic example shows that simple integrations map cleanly bet
 Use **n8n** for integration-heavy glue, fast iteration, and flows non-engineers should be able to read. Use **FastAPI** when logic is non-trivial, performance matters, or the endpoint belongs in a versioned, tested product. They are complementary — n8n orchestrates, FastAPI handles the parts that deserve real code.
 
 See [`comparison.md`](./comparison.md) for the full pros/cons breakdown.
+
+## Advanced Example — AI Job Classifier Pipeline
+
+This example demonstrates:
+- AI-based job classification (score + reason)
+- A decision layer using a threshold
+- A comparison between Python and n8n approaches
+
+It highlights the difference between:
+- writing code (Python)
+- orchestrating workflows (n8n)
